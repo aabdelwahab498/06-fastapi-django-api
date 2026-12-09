@@ -1,0 +1,29 @@
+# تشغيل النسختين مع بعض: FastAPI على 8000 و Django على 8001
+services:
+  fastapi:
+    build:
+      context: .
+      dockerfile: Dockerfile.fastapi
+    ports:
+      - "8000:8000"
+    environment:
+      LIBRARY_API_KEY: dev-key-123
+    volumes:
+      - fastapi_data:/data
+
+  django:
+    build:
+      context: .
+      dockerfile: Dockerfile.django
+    ports:
+      - "8001:8001"
+    environment:
+      LIBRARY_API_KEY: dev-key-123
+      DJANGO_ALLOWED_HOSTS: "*"
+      DJANGO_DB: /data/django.sqlite3
+    volumes:
+      - django_data:/data
+
+volumes:
+  fastapi_data:
+  django_data:
